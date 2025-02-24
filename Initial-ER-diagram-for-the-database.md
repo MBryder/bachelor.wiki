@@ -33,3 +33,55 @@ This **ER diagram** represents a relational database for a system that calculate
 - **Routes** contain multiple attractions, managed via **RouteAttraction**.
 
 This schema is well-structured for shortest-path algorithms and user-generated routes.
+
+Sigurd: The diagram is made with https://www.quickdatabasediagrams.com/
+
+This is the code for generating the diagram: 
+
+User as u # Users who can log in and save routes
+-
+UserID PK int
+Username string UNIQUE
+PasswordHash string
+Email string UNIQUE
+CreatedAt datetime
+
+Attraction as a # Details about each attraction in Copenhagen
+-
+AttractionID PK int
+Name string INDEX
+Description text
+Address string
+Latitude decimal(9,6)
+Longitude decimal(9,6)
+
+Path as p # Direct connections between attractions
+-
+PathID PK int
+FromAttractionID int FK >- a.AttractionID
+ToAttractionID int FK >- a.AttractionID
+Distance float
+TravelTime int
+
+SearchQuery as sq # Logs user searches for shortest path calculations
+-
+QueryID PK int
+UserID int FK >- u.UserID
+StartAttractionID int FK >- a.AttractionID
+EndAttractionID int FK >- a.AttractionID
+SearchDate datetime
+
+Route as r # Stores user-created routes for attractions
+-
+RouteID PK int
+UserID int FK >- u.UserID
+RouteName string
+CreatedAt datetime
+UpdatedAt datetime
+
+RouteAttraction as ra # Ordered list of attractions within a route
+-
+RouteAttractionID PK int
+RouteID int FK >- r.RouteID
+AttractionID int FK >- a.AttractionID
+StopOrder int
