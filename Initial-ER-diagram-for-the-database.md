@@ -81,7 +81,7 @@ This is the code for generating the diagram:
 
 `RouteAttraction as ra # Ordered list of attractions within a route`
 
-`RouteAttractionID PK int`
-`RouteID int FK >- r.RouteID`
-`AttractionID int FK >- a.AttractionID`
-`StopOrder int`
+`RouteAttractionID PK int
+RouteID int FK >- r.RouteID
+AttractionID int FK >- a.AttractionID
+StopOrder int`
