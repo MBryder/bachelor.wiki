@@ -10,5 +10,5 @@ Bruger simpelt setup med **index.html**, **index.js** og **styles.css** for at s
 ## Styles.css
 ![image](https://github.com/user-attachments/assets/b7b2df4e-8f67-4d67-8bf6-46e280892f8c)
 
-## Resultat
+# Resultat
 ![image](https://github.com/user-attachments/assets/00207e91-921d-4a4f-aaee-9a733f1c1d66)
